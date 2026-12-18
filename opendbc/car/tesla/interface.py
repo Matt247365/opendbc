@@ -83,7 +83,8 @@ class CarInterface(CarInterfaceBase):
     ret.steerControlType = structs.CarParams.SteerControlType.angle
     ret.radarUnavailable = candidate in (CAR.TESLA_MODEL_S_HW2, )
 
-    ret.alphaLongitudinalAvailable = True
+    # HW1/HW2/HW3 legacy: openpilot longitudinal is always on, not an alpha opt-in
+    ret.alphaLongitudinalAvailable = False
     ret.openpilotLongitudinalControl = True
     ret.safetyConfigs[0].safetyParam |= TeslaSafetyFlags.LONG_CONTROL.value
 
